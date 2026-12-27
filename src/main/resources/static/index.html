@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory Management System</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><div><p class="eyebrow">INVENTORY CONTROL</p><h1>Inventory Management</h1>
+<p class="subtitle">Manage products, stock levels and suppliers in one place.</p></div><span class="status">● System ready</span></header>
+<main class="container">
+<section class="stats">
+<article class="stat-card"><span>Total products</span><strong id="totalProducts">0</strong></article>
+<article class="stat-card"><span>Total units in stock</span><strong id="totalUnits">0</strong></article>
+<article class="stat-card"><span>Low stock items</span><strong id="lowStock">0</strong></article>
+</section>
+<section class="panel"><div class="section-heading"><div><h2 id="formTitle">Add new item</h2><p>Add an item or update an existing one.</p></div></div>
+<form id="itemForm"><input type="hidden" id="itemId"><div class="form-grid">
+<label>Item name *<input id="name" required maxlength="100" placeholder="Wireless Mouse"></label>
+<label>SKU *<input id="sku" required maxlength="50" placeholder="ITM-001"></label>
+<label>Category<input id="category" maxlength="60" placeholder="Electronics"></label>
+<label>Quantity *<input id="quantity" type="number" min="0" required placeholder="0"></label>
+<label>Price (INR) *<input id="price" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+<label>Supplier<input id="supplier" maxlength="100" placeholder="Supplier name"></label>
+</div><div class="form-actions"><button class="primary" type="submit" id="saveButton">Save item</button>
+<button class="secondary hidden" type="button" id="cancelButton">Cancel edit</button><span id="message" role="status"></span></div></form></section>
+<section class="panel"><div class="section-heading list-heading"><div><h2>Inventory items</h2><p>Search and manage your current stock.</p></div>
+<input id="searchInput" class="search" type="search" placeholder="Search name, SKU or category"></div>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>SKU</th><th>Category</th><th>Quantity</th><th>Price</th><th>Supplier</th><th>Actions</th></tr></thead>
+<tbody id="itemsTable"><tr><td colspan="7" class="empty">Loading inventory...</td></tr></tbody></table></div></section>
+<p class="footer">Basic Inventory Management System · Spring Boot + MySQL</p>
+</main><script src="/script.js?v=3" defer></script></body></html>
